@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Bio Generator</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body {
+    background: #d8e5f7;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  .box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  h1 {
+    text-align: center;
+    color: #1a1a1a;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  p.sub {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  /* AD SLOT 1 - Top */
+  .ad-slot {
+    margin: 15px 0;
+    text-align: center;
+    min-height: 60px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 12px;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 15px;
+    margin-bottom: 12px;
+    outline: none;
+    transition: 0.2s;
+  }
+  input:focus, textarea:focus {
+    border-color: #25D366;
+  }
+
+  /* WhatsApp Green Button - Familiar + Clickable */
+  button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #25D366 0%, #20BA5A 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    transition: 0.2s;
+  }
+  button:active {
+    transform: scale(0.98);
+  }
+  
+  .trust {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 8px;
+  }
+
+  #result {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f8fff9;
+    border: 2px dashed #25D366;
+    border-radius: 12px;
+    display: none;
+  }
+  #result p {
+    color: #1a1a1a;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .copy-btn {
+    margin-top: 10px;
+    background: #1877F2;
+    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.3);
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Free Bio Generator</h1>
+  <p class="sub">100% Free • No Login Needed</p>
+
+  <!-- AD SLOT 1: Top of page -->
+  <div class="ad-slot">
+    PASTE AD CODE HERE 1
+  </div>
+
+  <input type="text" id="name" placeholder="Enter your name">
+  <textarea id="niche" placeholder="What do you do? e.g. Designer, Student" rows="2"></textarea>
+  
+  <button onclick="generate()">Generate Now</button>
+  <p class="trust">Takes 2 seconds ⚡</p>
+
+  <!-- AD SLOT 2: Between button and result -->
+  <div class="ad-slot">
+    PASTE AD CODE HERE 2
+  </div>
+
+  <div id="result">
+    <p id="output"></p>
+    <button class="copy-btn" onclick="copyBio()">Copy Bio</button>
+  </div>
+
+  <!-- AD SLOT 3: Bottom of page -->
+  <div class="ad-slot">
+    PASTE AD CODE HERE 3
+  </div>
+</div>
+
+<script>
+function generate() {
+  const name = document.getElementById('name').value;
+  const niche = document.getElementById('niche').value;
+  
+  if(!name || !niche) {
+    alert('Please fill both fields bro');
+    return;
+  }
+
+  const bios = [
+    `✨ ${name} | ${niche}\nCreating content that inspires 📈\nDM for collabs`,
+    `🔥 ${name} • ${niche}\nHelping you win online\n👇 Check my work`,
+    `👋 Hi, I'm ${name}\n${niche} based\nLet's connect!`
+  ];
+  
+  const randomBio = bios[Math.floor(Math.random() * bios.length)];
+  document.getElementById('output').innerText = randomBio;
+  document.getElementById('result').style.display = 'block';
+}
+
+function copyBio() {
+  const text = document.getElementById('output').innerText;
+  navigator.clipboard.writeText(text);
+  alert('Copied! ✅');
+}
+</script>
+
+</body>
+</html>
